@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pushingpeak.app/delete-account/">
+<title>Delete your Pushing Peak account</title>
+<meta name="description" content="How to delete your Pushing Peak account and data, in the app or by email, from KILLERUX LLC.">
+
+<style>
+/* Self-contained. Same tokens as the homepage; inline because the site has no
+   build step and .nojekyll means nothing is processed. */
+@font-face {
+  font-family: "Sailec";
+  src: url("/fonts/sailec-bold.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Sailec";
+  src: url("/fonts/sailec-medium.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  /* ---- Pushing Peak design tokens -------------------------------------
+     Values are the app's own, from
+     AthleteTracker/DesignSystem/Foundation/design-tokens.tokens.json.
+     Primitive names match the app's; semantic roles are mapped below.
+
+     The sand ground these pages used to carry was the only off-system colour
+     on the site, inherited from Figma node 1506-45 (the placeholder frame that
+     also carried Cal AI content). The homepage was already on these tokens.
+     Do not invent a second scale: if a step is missing, add it to the app's
+     file. */
+  --purple-05: #f8f3ff;
+  --purple-10: #f2e8ff;
+  --purple-20: #e4cfff;
+  --purple-60: #8b26d5;
+  --gray-60:   #646b6c;
+  --gray-70:   #4c5353;
+  --purple-100: #06030d;
+
+  /* Semantic roles */
+  /* GROUND: #fcfcfc with a fine grain, sitewide since 2026-09-06.
+     #fcfcfc is neutral (R=G=B=252) and is what Tiimo actually uses, confirmed by
+     sampling their rendered margins rather than by reading a token; their
+     `--background: #f8f7f3` is a section colour, not the page.
+     The GRAIN is load-bearing: flat near-white samples as one value across 89%
+     of the page and reads dead. SVG feTurbulence as a data URI, so no asset, no
+     CDN, no build step. Panels stay purple-10 and now carry the colour. */
+  --paper:   #fcfcfc;
+  --paper-2: var(--purple-10);
+  --rule:    var(--purple-20);
+  --ink:     var(--purple-100);
+  --body:    var(--gray-70);
+  --muted:   var(--gray-60);   /* gray-40, which this site used, is 3.35:1 and
+                                  fails AA. This is 4.99:1. */
+  --brand:   var(--purple-60);
+  --radius-lg: 30px;
+
+  --font: "Sailec", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* The page grain, named once so .top-fade can reuse it. */
+  --grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.85%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27saturate%27%20values%3D%270%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27160%27%20height%3D%27160%27%20filter%3D%27url%28%23n%29%27%20opacity%3D%270.035%27%2F%3E%3C%2Fsvg%3E");
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--body);
+  background-color: var(--paper);
+  background-image: var(--grain);
+  background-repeat: repeat;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One page frame sitewide (1120), with the reading measure on main so
+   prose keeps its line length while the chrome shares a width. */
+/* margin-inline so the centred .page-hero centres on the page rather than
+   inside a column pinned to the left of a 1120px .wrap. */
+main { max-width: 44rem; margin-inline: auto; }
+
+/* The legal pages carry wide tables. Without this they push the whole
+   document sideways on a phone; the original chrome had it and porting
+   the site CSS dropped it. The table scrolls, the page does not. */
+main table { display: block; width: 100%; overflow-x: auto; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ---- topbar. CANONICAL, AND DUPLICATED ON EVERY PAGE ---------------------
+   The site has no build step and .nojekyll means nothing is processed, so this
+   cannot be an include. Edit it in /sections/ and carry it across, then run
+   scripts/check-design.py, which fails if the copies diverge.
+   They HAD diverged, five ways, which is why this note exists: the icon was
+   34px on two pages and 32px on eight, the brand 16px against 15px, the nav gap
+   1.4rem against 1.25rem, the bar 1.25rem tall against 1.5rem, and the current
+   page link was brand purple, muted, or unstyled depending where you stood. */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.brand img { width: 34px; height: 34px; border-radius: 10px; display: block; }
+.brand span { font-weight: 700; color: var(--ink); letter-spacing: -.015em; font-size: 1rem; }
+.topbar nav { display: flex; align-items: center; gap: 1.4rem; }
+.topbar nav a { font-size: .9375rem; color: var(--body); text-decoration: none; }
+.topbar nav a:hover { color: var(--ink); }
+.topbar nav a[aria-current="page"] { color: var(--brand); }
+
+article { padding: clamp(1.5rem, 5vw, 3rem) 0 0; }
+
+h1 {
+  color: var(--ink);
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+.deck {
+  font-size: 1.15rem;
+  color: var(--body);
+  margin: 0 0 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+  text-wrap: pretty;
+}
+
+h2 {
+  color: var(--ink);
+  font-size: clamp(1.35rem, 3vw, 1.65rem);
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  margin: 2.75rem 0 .9rem;
+  text-wrap: balance;
+}
+
+p { margin: 0 0 1.15rem; }
+strong { color: var(--ink); font-weight: 700; }
+a { color: var(--brand); }
+
+ul { margin: 0 0 1.15rem; padding-left: 1.15rem; }
+li { margin: .5rem 0; }
+
+.pull {
+  margin: 2.5rem 0;
+  color: var(--ink);
+  font-size: clamp(1.4rem, 3.4vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.asks { margin: 1.75rem 0 2rem; }
+.asks p {
+  margin: 0 0 .7rem; color: var(--ink); font-weight: 700;
+  font-size: clamp(1.0625rem, 2vw, 1.2rem); line-height: 1.35;
+  text-wrap: pretty;
+}
+.asks p:last-child { margin-bottom: 0; }
+
+.end {
+  margin: 3rem 0 2rem;
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  background: var(--paper-2);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+.end h2 { margin-top: 0; }
+.end p { max-width: 42ch; margin-left: auto; margin-right: auto; }
+.end a.badge { display: inline-block; line-height: 0; margin-top: .5rem; }
+.end a.badge img { height: 52px; width: auto; display: block; }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+
+/* ---- shared site footer. Keep in step with /sections/. -------------------
+   .foot-inner is the footer's own container, not the page's, so the footer does
+   not depend on whatever each page calls its wrapper. */
+.foot-inner { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+.site-footer {
+  position: relative; overflow: hidden; margin-top: 5rem; padding: 4.5rem 0 0;
+  background: linear-gradient(-20deg, var(--purple-10) 8%, rgba(242, 232, 255, 0) 58%);
+}
+.site-footer .foot-top { display: flex; flex-direction: column; gap: 2.25rem; padding-bottom: 3rem; }
+.site-footer .mark img { width: auto; height: 56px; }
+.foot-say h2 { color: var(--ink); font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.16; letter-spacing: -.02em; margin: 0 0 .5rem; text-wrap: balance; }
+.foot-say p { margin: 0; max-width: 44ch; font-size: 1rem; line-height: 1.6; color: var(--body); }
+.foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)) minmax(0,1.1fr); gap: 2rem 1.5rem; align-items: start; }
+.foot-cols h3 { font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; font-weight: 700; color: var(--ink); margin: 0 0 .3rem; }
+.foot-cols ul { list-style: none; margin: 0; padding: 0; }
+.foot-cols a { display: inline-block; padding: 3px 0; font-size: .9375rem; line-height: 1.6; color: var(--body); text-decoration: none; }
+.foot-cols a:hover { color: var(--ink); text-decoration: underline; }
+.foot-get .store { display: inline-block; line-height: 0; margin-top: .3rem; }
+.foot-get .store img { height: 42px; width: auto; }
+.foot-bar { background: var(--rule); padding: 12px 0; font-size: .75rem; line-height: 2; color: var(--body); }
+.foot-bar .inner { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; }
+.foot-bar nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.foot-bar a { color: var(--body); text-decoration: underline; }
+.foot-bar a:hover { color: var(--ink); }
+@media (max-width: 860px) { .foot-cols { grid-template-columns: repeat(2, minmax(0,1fr)); } .site-footer { padding-top: 3rem; } .foot-bar .inner { justify-content: flex-start; } }
+@media (max-width: 460px) { .foot-cols { grid-template-columns: 1fr; gap: 1.75rem; } }
+
+/* ===========================================================================
+   page-hero  ·  every page except home
+   =========================================================================== */
+
+/* A short centred heading and one short description, then the sections follow.
+   No image and no solid banner: the page opens straight into the fade, which
+   starts at the top of the document with the nav sitting on it. Home is the
+   deliberate exception, keeping the purple-20 banner and the phone fan so it
+   stands apart from every other page. Reference is Tiimo's product pages. */
+.page-hero {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  padding: clamp(2.25rem, 5.5vw, 4rem) 0 clamp(1.75rem, 4vw, 2.75rem);
+}
+.page-hero h1 { max-width: 20ch; margin: 0 0 1rem; }
+.page-hero > p {
+  max-width: 58ch; margin: 0;
+  font-size: clamp(1.05rem, 2.1vw, 1.25rem);
+  color: var(--body);
+}
+/* .peak-btn carries align-self: start for left-aligned columns. */
+.page-hero .peak-btn { align-self: center; margin-top: 1.5rem; }
+.page-hero .cta-note { margin-top: .9rem; }
+
+/* The fade the page opens into. Full width, so it wraps .wrap rather than
+   living inside it: .wrap caps at 1120px and would leave near-white gutters
+   either side of a purple strip. The grain rides underneath so the coloured
+   region keeps the page texture instead of going flat. */
+.top-fade {
+  background-image:
+    linear-gradient(to bottom, var(--purple-10) 0, rgba(242, 232, 255, 0) 520px),
+    var(--grain);
+  background-repeat: no-repeat, repeat;
+}
+</style>
+</head>
+<body>
+
+<div class="top-fade">
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="/img/appicon.png" width="34" height="34" alt="" decoding="async">
+      <span>Pushing Peak</span>
+    </a>
+    <nav>
+      <a href="/sources/">Sources</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/blog/">Blog</a>
+      <a href="/for-coaches/">For coaches</a>
+    </nav>
+  </header>
+
+  <main>
+<div class="page-hero"><h1>Delete your Pushing Peak account</h1></div>
+<p>Pushing Peak is published by <strong>KILLERUX LLC</strong>. This page explains how to delete your Pushing Peak account and the data that goes with it, on iPhone and on Android. You can delete in the app at any time, or ask us by email.</p>
+
+<h2>Delete in the app</h2>
+<p><strong>On iPhone:</strong> open <strong>Settings</strong>, tap <strong>Profile</strong>, then tap <strong>Delete Account</strong>, then tap <strong>Delete</strong> to confirm. If you have not started a membership yet, the &ldquo;&hellip;&rdquo; menu at the top right of the membership screen also offers <strong>Delete account &amp; data</strong>; tap it, then tap <strong>Delete</strong> to confirm.</p>
+<p><strong>On Android:</strong> open <strong>Settings</strong>, tap <strong>Profile</strong>, then tap <strong>Delete Account</strong>, then tap <strong>Delete</strong> to confirm. The &ldquo;&hellip;&rdquo; menu on the membership screen offers the same option.</p>
+<p>Deleting is permanent. Your account and the data on our servers are deleted as soon as you confirm. Other devices lose access to the account. Food logs kept only on another phone stay there until you delete the app on it.</p>
+
+<h2>Ask us by email</h2>
+<p>If you cannot use the app, write to <a href="mailto:support@pushingpeak.app">support@pushingpeak.app</a> from the email address you sign in with, and ask us to delete your Pushing Peak account.</p>
+<p>We check that the address you wrote from matches your account. Then we delete that account the same way the app does, within 30 days of your request, and reply to confirm. If you write from a different address, we will ask you to write again from your account&rsquo;s address, or to delete in the app, so that nobody can delete an account that is not theirs.</p>
+
+<h2>What we delete</h2>
+<ul>
+<li>Your athlete profile and body metrics (birthdate, height, weight, sex).</li>
+<li>Your food log: food entries, logged meals, saved meals and favorite foods.</li>
+<li>Your training and schedule: plans, sessions, competitions, recurring schedules and meet results.</li>
+<li>Your nutrition plans, and the food logs on the phone you delete from.</li>
+<li>Your XP and streaks.</li>
+<li>Your follows and blocks, and any reports other people filed about you.</li>
+<li>AI food-logging records (accuracy records, review flags and food-matching pairs) and fueling-plan comparison records.</li>
+<li>Your profile photo (avatar).</li>
+<li>Finally, your sign-in account itself.</li>
+</ul>
+
+<h2>What we keep</h2>
+<ul>
+<li>Reports you filed about other accounts are kept as a safety record, with your account id removed from them, so that a report cannot be erased by deleting the account that filed it.</li>
+<li>Transaction records that the law requires us to keep.</li>
+<li>If you had a Google Play subscription, a record that we asked Google Play to stop its renewal, with no account id, so that a request that failed can be completed by hand.</li>
+<li>Our database provider&rsquo;s daily backups, which can hold deleted data for up to 7 days until they expire; backups are used only to recover from a failure.</li>
+</ul>
+
+<h2>Subscriptions</h2>
+<p><strong>On iPhone:</strong> deleting your account does not cancel an App Store subscription. Cancel it in your Apple subscription settings: <a href="https://apps.apple.com/account/subscriptions">manage App Store subscriptions</a>.</p>
+<p><strong>On Android:</strong> deleting your account stops your Google Play subscription&rsquo;s renewal. The current paid period is not refunded. If it still shows as active, cancel it in Google Play: <a href="https://play.google.com/store/account/subscriptions">manage Google Play subscriptions</a>.</p>
+<p>Deleting the app from your phone does not delete your account or cancel a subscription.</p>
+</main>
+
+</div>
+</div>
+
+  <footer class="site-footer">
+    <div class="foot-bar">
+      <div class="foot-inner inner">
+        <span>&copy; 2026 KILLERUX LLC</span>
+        <nav>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
